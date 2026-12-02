@@ -3,13 +3,14 @@
 ## TL;DR Install calc
 
 ```
-misc linux: sudo yum install calc
-on Arch:    sudo pacman -S calc
-on Debian:  sudo apt install calc
-on RHEL:    sudo dnf install calc
-on Ubuntu:  sudo apt install calc
-via Termux: apt install calc
-via src:    sudo make clobber all chk install
+misc linux:  sudo yum install calc
+on Arch:     sudo pacman -S calc
+on Debian:   sudo apt install calc
+on openSUSE: sudo zypper install calc
+on RHEL:     sudo dnf install calc
+on Ubuntu:   sudo apt install calc
+via Termux:  apt install calc
+via src:     sudo make clobber all chk install
 ```
 
 ## TL;DR Run calc
