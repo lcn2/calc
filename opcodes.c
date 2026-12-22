@@ -3694,10 +3694,10 @@ showsizes(void)
     printf("\tPTR_BITS\t%4d\n", PTR_BITS);
 #endif
 #if defined(INTPTR_LEN)
-    printf("\tINTPTR_LEN\t%4zu\n", INTPTR_LEN);
+    printf("\tINTPTR_LEN\t%4zu\n", (size_t)INTPTR_LEN);
 #endif
 #if defined(INTPTR_WIDTH)
-    printf("\tINTPTR_WIDTH\t%4zu\n", INTPTR_WIDTH);
+    printf("\tINTPTR_WIDTH\t%4zu\n", (size_t)INTPTR_WIDTH);
 #endif
 #if defined(ADDR_REDUCT)
     printf("\tADDR_REDUCT\t%4d\n", ADDR_REDUCT);
