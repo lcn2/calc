@@ -53,6 +53,8 @@ The following are the changes from calc version 3.0.1.2 to date:
       - `cal/regress.cal`: Tests bounded stdout/stderr copies.
       - `blkcpy.c`: Propagates standard-stream flush failures.
 
+    Fixed a `printf(3)` a minor format error in `opcoodes.c`.
+
 
 The following are the changes from calc version 3.0.1.1 to 3.0.1.2:
 
