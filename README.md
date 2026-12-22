@@ -3,7 +3,7 @@
 ## TL;DR Install calc
 
 ```
-misc linux:  sudo yum install calc
+misc Linux:  sudo yum install calc
 on Arch:     sudo pacman -S calc
 on Debian:   sudo apt install calc
 on openSUSE: sudo zypper install calc
