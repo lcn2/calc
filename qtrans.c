@@ -2511,7 +2511,7 @@ qacovercos_or_NULL(NUMBER *q, NUMBER *epsilon)
     /*
      * calculate inverse trig function value
      */
-    qtmp = qsub(&_qone_, q);
+    qtmp = qsub(q, &_qone_);
     res = qasin(qtmp, epsilon);
     qfree(qtmp);
     if (res == NULL) {
@@ -2789,6 +2789,7 @@ qahacoversin_or_NULL(NUMBER *q, NUMBER *epsilon)
 {
     NUMBER *res;  /* inverse trig value result */
     NUMBER *qtmp; /* argument to inverse trig function */
+    NUMBER *x2;   /* twice x */
 
     /*
      * firewall
@@ -2805,7 +2806,9 @@ qahacoversin_or_NULL(NUMBER *q, NUMBER *epsilon)
     /*
      * calculate inverse trig function value
      */
-    qtmp = qsub(&_qone_, q);
+    x2 = qmuli(q, 2);
+    qtmp = qsub(&_qone_, x2);
+    qfree(x2);
     res = qasin(qtmp, epsilon);
     qfree(qtmp);
     if (res == NULL) {
@@ -2914,7 +2917,7 @@ qhavercos(NUMBER *q, NUMBER *epsilon)
  *
  * This uses the formula:
  *
- *      ahavercos(x) = acos(1 - 2*x)
+ *      ahavercos(x) = acos(2*x - 1)
  *
  * given:
  *      q           real value to pass to the trig function
@@ -2951,7 +2954,7 @@ qahavercos_or_NULL(NUMBER *q, NUMBER *epsilon)
      * calculate inverse trig function value
      */
     x2 = qmuli(q, 2);
-    qtmp = qsub(&_qone_, x2);
+    qtmp = qsub(x2, &_qone_);
     qfree(x2);
     res = qacos(qtmp, epsilon);
     qfree(qtmp);
@@ -2970,7 +2973,7 @@ qahavercos_or_NULL(NUMBER *q, NUMBER *epsilon)
  *
  * This uses the formula:
  *
- *      ahavercos(x) = acos(1 - 2*x)
+ *      ahavercos(x) = acos(2*x - 1)
  *
  * given:
  *      q           real value to pass to the trig function
@@ -2999,7 +3002,7 @@ qahavercos(NUMBER *q, NUMBER *epsilon)
     /*
      * calculate inverse trig function value
      */
-    res = qahaversin_or_NULL(q, epsilon);
+    res = qahavercos_or_NULL(q, epsilon);
     if (res == NULL) {
         math_error("cannot compute inverse cocosine for ahavercos");
         not_reached();
@@ -3061,7 +3064,7 @@ qhacovercos(NUMBER *q, NUMBER *epsilon)
  *
  * This uses the formula:
  *
- *      ahacovercos(x) = acos(2*x - 1)
+ *      ahacovercos(x) = asin(2*x - 1)
  *
  * given:
  *      q           real value to pass to the trig function
@@ -3083,6 +3086,7 @@ qahacovercos_or_NULL(NUMBER *q, NUMBER *epsilon)
 {
     NUMBER *res;  /* inverse trig value result */
     NUMBER *qtmp; /* argument to inverse trig function */
+    NUMBER *x2;   /* twice x */
 
     /*
      * firewall
@@ -3099,8 +3103,10 @@ qahacovercos_or_NULL(NUMBER *q, NUMBER *epsilon)
     /*
      * calculate inverse trig function value
      */
-    qtmp = qsub(&_qone_, q);
-    res = qacos(qtmp, epsilon);
+    x2 = qmuli(q, 2);
+    qtmp = qsub(x2, &_qone_);
+    qfree(x2);
+    res = qasin(qtmp, epsilon);
     qfree(qtmp);
     if (res == NULL) {
         return NULL;
@@ -3117,7 +3123,7 @@ qahacovercos_or_NULL(NUMBER *q, NUMBER *epsilon)
  *
  * This uses the formula:
  *
- *      ahacovercos(x) = acos(2*x - 1)
+ *      ahacovercos(x) = asin(2*x - 1)
  *
  * given:
  *      q           real value to pass to the trig function
@@ -3146,9 +3152,9 @@ qahacovercos(NUMBER *q, NUMBER *epsilon)
     /*
      * calculate inverse trig function value
      */
-    res = qahacoversin_or_NULL(q, epsilon);
+    res = qahacovercos_or_NULL(q, epsilon);
     if (res == NULL) {
-        math_error("cannot compute inverse cosine for ahacovercos");
+        math_error("cannot compute inverse sine for ahacovercos");
         not_reached();
     }
 

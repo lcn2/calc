@@ -3881,12 +3881,12 @@ define test_trig()
                    ': round(covercos(2 + 3i, 1e-10), 10) == 10.1544991469-4.16890696i'));
 
         /* test inverse coversed trigonometric cosine */
-        vrfy(round(acovercos(0, 1e-10), 10) == 1.5707963268,
+        vrfy(round(acovercos(0, 1e-10), 10) == -1.5707963268,
             strcat(str(tnum++),
-                   ': round(acovercos(0, 1e-10), 10) == 1.5707963268'));
-        vrfy(round(acovercos(0.5, 1e-10), 10) == 0.5235987756,
+                   ': round(acovercos(0, 1e-10), 10) == -1.5707963268'));
+        vrfy(round(acovercos(0.5, 1e-10), 10) == -0.5235987756,
             strcat(str(tnum++),
-                   ': round(acovercos(0.5, 1e-10), 10) == 0.5235987756'));
+                   ': round(acovercos(0.5, 1e-10), 10) == -0.5235987756'));
         vrfy(acovercos(1) == 0,
                     strcat(str(tnum++), ': acovercos(1) == 0'));
         vrfy(round(acovercos(-5, 1e-10), 10) == -1.5707963268+2.4778887303i,
@@ -3895,6 +3895,9 @@ define test_trig()
         vrfy(round(acovercos(2 + 3i, 1e-10), 10) == 0.3076036495+1.8641615442i,
             strcat(str(tnum++),
                    ': round(acovercos(2 + 3i, 1e-10), 10) == 0.3076036495+1.8641615442i'));
+        vrfy(round(covercos(acovercos(0.3)), 10) == 0.3,
+            strcat(str(tnum++),
+                   ': round(covercos(acovercos(0.3)), 10) == 0.3'));
 
         /* test half versed trigonometric sine */
         vrfy(haversin(0, 1e-10) == 0,
@@ -3967,11 +3970,11 @@ define test_trig()
                    ': round(hacoversin(2 + 3i, 1e-10), 10) == -4.0772495734+2.08445348i'));
 
         /* test inverse half coversed trigonometric sine */
-        vrfy(ahacoversin(1, 1e-10) == 0,
-                                strcat(str(tnum++), ': ahacoversin(1, 1e-10) == 0'));
-        vrfy(round(ahacoversin(0.5, 1e-10), 10) == 0.5235987756,
+        vrfy(round(ahacoversin(1, 1e-10), 10) == -1.5707963268,
             strcat(str(tnum++),
-                   ': round(ahacoversin(0.5, 1e-10), 10) == 0.5235987756'));
+                   ': round(ahacoversin(1, 1e-10), 10) == -1.5707963268'));
+        vrfy(ahacoversin(0.5, 1e-10) == 0,
+                                strcat(str(tnum++), ': ahacoversin(0.5, 1e-10) == 0'));
         vrfy(round(ahacoversin(0, 1e-10), 10) == 1.5707963268,
             strcat(str(tnum++),
                    ': round(ahacoversin(0, 1e-10), 10) == 1.5707963268'));
@@ -3981,6 +3984,9 @@ define test_trig()
         vrfy(round(ahacoversin(2 + 3i, 1e-10), 10) == -0.4592474035-2.5998241938i,
             strcat(str(tnum++),
                    ': round(ahacoversin(2 + 3i, 1e-10), 10) == -0.4592474035-2.5998241938i'));
+        vrfy(round(hacoversin(ahacoversin(0.3)), 10) == 0.3,
+            strcat(str(tnum++),
+                   ': round(hacoversin(ahacoversin(0.3)), 10) == 0.3'));
 
         /* test half versed trigonometric cosine */
         vrfy(havercos(0, 1e-10) == 1,
@@ -4010,20 +4016,23 @@ define test_trig()
                    ': round(havercos(2 + 3i, 1e-10), 10) == -1.5948128455-4.5546139469i'));
 
         /* test inverse half versed trigonometric cosine */
-        vrfy(ahavercos(0, 1e-10) == 0,
-                                strcat(str(tnum++), ': ahavercos(0, 1e-10) == 0'));
+        vrfy(round(ahavercos(0, 1e-10), 10) == 3.1415926536,
+            strcat(str(tnum++),
+                   ': round(ahavercos(0, 1e-10), 10) == 3.1415926536'));
         vrfy(round(ahavercos(0.5, 1e-10), 10) == 1.5707963268,
             strcat(str(tnum++),
                    ': round(ahavercos(0.5, 1e-10), 10) == 1.5707963268'));
-        vrfy(round(ahavercos(1, 1e-10), 10) == 3.1415926536,
+        vrfy(ahavercos(1, 1e-10) == 0,
+                                strcat(str(tnum++), ': ahavercos(1, 1e-10) == 0'));
+        vrfy(round(ahavercos(-5, 1e-10), 10) == 3.1415926536-3.0889699048i,
             strcat(str(tnum++),
-                   ': round(ahavercos(1, 1e-10), 10) == 3.1415926536'));
-        vrfy(round(ahavercos(-5, 1e-10), 10) == 3.0889699048i,
+                   ': round(ahavercos(-5, 1e-10), 10) == 3.1415926536-3.0889699048i'));
+        vrfy(round(ahavercos(2 + 3i, 1e-10), 10) == 1.1115489233-2.5998241938i,
             strcat(str(tnum++),
-                   ': round(ahavercos(-5, 1e-10), 10) == 3.0889699048i'));
-        vrfy(round(ahavercos(2 + 3i, 1e-10), 10) == 2.03004373+2.5998241933i,
+                   ': round(ahavercos(2 + 3i, 1e-10), 10) == 1.1115489233-2.5998241938i'));
+        vrfy(round(havercos(ahavercos(0.3)), 10) == 0.3,
             strcat(str(tnum++),
-                   ': round(ahavercos(2 + 3i, 1e-10), 10) == 2.03004373+2.5998241933i'));
+                   ': round(havercos(ahavercos(0.3)), 10) == 0.3'));
 
         /* test half coversed trigonometric cosine */
         vrfy(hacovercos(0, 1e-10) == 0.5,
@@ -4053,20 +4062,23 @@ define test_trig()
                    ': round(hacovercos(2 + 3i, 1e-10), 10) == 5.0772495734-2.08445348i'));
 
         /* test inverse half coversed trigonometric cosine */
-        vrfy(ahacovercos(0, 1e-10) == 0,
-                                strcat(str(tnum++), ': ahacovercos(0, 1e-10) == 0'));
-        vrfy(round(ahacovercos(0.5, 1e-10), 10) == 1.0471975512,
+        vrfy(round(ahacovercos(0, 1e-10), 10) == -1.5707963268,
             strcat(str(tnum++),
-                   ': round(ahacovercos(0.5, 1e-10), 10) == 1.0471975512'));
+                   ': round(ahacovercos(0, 1e-10), 10) == -1.5707963268'));
+        vrfy(ahacovercos(0.5, 1e-10) == 0,
+                                strcat(str(tnum++), ': ahacovercos(0.5, 1e-10) == 0'));
         vrfy(round(ahacovercos(1, 1e-10), 10) == 1.5707963268,
             strcat(str(tnum++),
                    ': round(ahacovercos(1, 1e-10), 10) == 1.5707963268'));
-        vrfy(round(ahacovercos(-5, 1e-10), 10) == 1.5707963268-3.0889699048i,
+        vrfy(round(ahacovercos(-5, 1e-10), 10) == -1.5707963268+3.0889699048i,
             strcat(str(tnum++),
-                   ': round(ahacovercos(-5, 1e-10), 10) == 1.5707963268-3.0889699048i'));
-        vrfy(round(ahacovercos(2 + 3i, 1e-10), 10) == -0.4592474035-2.5998241938i,
+                   ': round(ahacovercos(-5, 1e-10), 10) == -1.5707963268+3.0889699048i'));
+        vrfy(round(ahacovercos(2 + 3i, 1e-10), 10) == 0.4592474035+2.5998241938i,
             strcat(str(tnum++),
-                   ': round(ahacovercos(2 + 3i, 1e-10), 10) == -0.4592474035-2.5998241938i'));
+                   ': round(ahacovercos(2 + 3i, 1e-10), 10) == 0.4592474035+2.5998241938i'));
+        vrfy(round(hacovercos(ahacovercos(0.3)), 10) == 0.3,
+            strcat(str(tnum++),
+                   ': round(hacovercos(ahacovercos(0.3)), 10) == 0.3'));
 
         /* test exterior trigonometric secant */
         vrfy(exsec(0, 1e-10) == 0,

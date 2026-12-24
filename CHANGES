@@ -2,6 +2,25 @@ The following are the changes from calc version 2.17.0.2 to date:
 
     Fixed a `printf(3)` a minor format error in `opcoodes.c`.
 
+    Fixed acovercos(), ahacoversin(), ahavercos() and ahacovercos(): they
+    did not use the formula of their help page, so they were not the inverse
+    of covercos(), hacoversin(), havercos() and hacovercos():
+
+        acovercos(x)   = asin(x - 1)
+        ahacoversin(x) = asin(1 - 2*x)
+        ahavercos(x)   = acos(2*x - 1)
+        ahacovercos(x) = asin(2*x - 1)
+
+    For example, ahavercos(0) returned 0 instead of pi, and
+    ahacovercos(0.5) returned 1.0471... instead of 0.
+
+    Fixed the libcalc functions qahavercos() and qahacovercos(), which
+    called the function of another inverse.
+
+    Fixed the examples in help/acovercos and the tests of these functions
+    in cal/regress.cal, and added tests that the function of the inverse
+    returns the argument.
+
 
 The following are the changes from calc version 2.17.0.1 to 2.17.0.2:
 
