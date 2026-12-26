@@ -3128,6 +3128,9 @@ define test_2600()
         vrfy(round(logn(-127, 7i),10) == 2.2963271277-0.2392040372i,
             strcat(str(tnum++),
                    ': round(logn(-127, 7i),10) == 2.2963271277-0.2392040372i'));
+        vrfy(round(logn(2,-3),10) == 0.0687488234-0.1965941949i,
+            strcat(str(tnum++),
+                   ': round(round(logn(2,-3),10) == 0.0687488234-0.1965941949i'));
         epsilon(i),;
         print tnum++: ': epsilon(i),;';
 
