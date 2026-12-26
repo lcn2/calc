@@ -2,6 +2,9 @@ The following are the changes from calc version 2.17.0.2 to date:
 
     Fixed a `printf(3)` a minor format error in `opcoodes.c`.
 
+    Fixed a bug that was reported by GitHub user @Claniel
+    where `calc 'logn(2,-3)'` would cause a crash.
+
 
 The following are the changes from calc version 2.17.0.1 to 2.17.0.2:
 
