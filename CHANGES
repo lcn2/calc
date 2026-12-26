@@ -5,6 +5,18 @@ The following are the changes from calc version 2.17.0.2 to date:
     Fixed a bug that was reported by GitHub user @Claniel
     where `calc 'logn(2,-3)'` would cause a crash.
 
+    Fixed zpowermod(), which freed the z1 value of its caller when z1 was
+    negative or not smaller than the modulus.  For example, `pmod(10,5,3)`
+    and `digit(1/3,-1)` would cause a crash, and `digit(1/7,-3,20)` returned
+    0 instead of 2.
+
+    Fixed c_sqrt(), which could return a link to a value on the stack when
+    epsilon was 1.  For example, `sqrt(2i,1,96)` printed a different number
+    on every run instead of -1-1i.
+
+    Fixed errsym(), which returned an uninitialized value when the argument
+    was neither a number nor a string.  It now returns the E_ERRSYM_1 error.
+
 
 The following are the changes from calc version 2.17.0.1 to 2.17.0.2:
 

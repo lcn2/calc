@@ -6710,7 +6710,7 @@ f_isalpha(VALUE *vp)
     return result;
 }
 
-#  if 0 /* XXX - add isascii builtin funcion - XXX */
+#  if 0 /* XXX - add isascii builtin function - XXX */
 
 static VALUE
 f_isascii(VALUE *vp)
@@ -8357,6 +8357,12 @@ f_errsym(VALUE *vp)
         }
         result.v_type = V_NUM;
         result.v_num = itoq((long)errnum);
+
+        /*
+         * case: arg is neither a number nor a string
+         */
+    } else {
+        return error_value(E_ERRSYM_1);
     }
 
     /*
