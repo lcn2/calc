@@ -2589,7 +2589,8 @@ f_logn(int count, VALUE **vals)
             ctmp.imag = qlink(&_qzero_);
             ctmp.links = 1;
             p_cval = c_div(&ctmp, ln_n_c);
-            comfree(&ctmp);
+            qfree(ctmp.real);
+            qfree(ctmp.imag);
             comfree(ln_n_c);
             if (p_cval == NULL) {
                 return error_value(E_LOGN_3);
