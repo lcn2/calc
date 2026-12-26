@@ -236,10 +236,9 @@ c_sqrt(COMPLEX *c, NUMBER *epsilon, long R)
                 zfree(cc);
                 zfree(d);
                 r = comalloc();
-                qtemp = *aes;
-                qtemp.num.sign = sign;
+                aes->num.sign = sign;
                 qfree(r->real);
-                r->real = qmul(&qtemp, epsilon);
+                r->real = qmul(aes, epsilon);
                 qfree(aes);
                 bes = qscale(r->real, 1);
                 qtemp = *bes;
@@ -293,10 +292,9 @@ c_sqrt(COMPLEX *c, NUMBER *epsilon, long R)
                 zfree(cc);
                 zfree(d);
                 r = comalloc();
-                qtemp = *aes;
-                qtemp.num.sign = sign;
+                aes->num.sign = sign;
                 qfree(r->real);
-                r->real = qmul(&qtemp, epsilon);
+                r->real = qmul(aes, epsilon);
                 qfree(aes);
                 bes = qscale(r->real, 1);
                 qtemp = *bes;

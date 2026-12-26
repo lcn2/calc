@@ -28,9 +28,16 @@ extend-ignore-re = [
     "(?i)\\bFNV\\b",
 ]
 
+[default.extend-identifiers]
+SHS = "SHS"
+VALUEs = "VALUEs"
+indx = "indx"
+
 [default.extend-words]
 calc = "calc"
 lcn2 = "lcn2"
 Landon = "Landon"
 Noll = "Noll"
 ba = "ba"
+numer = "numer"
+versin = "versin"

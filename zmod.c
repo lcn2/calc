@@ -585,26 +585,23 @@ zpowermod(ZVALUE z1, ZVALUE z2, ZVALUE z3, ZVALUE *res)
      * Normalize the number being raised to be non-negative and to lie
      * within the modulo range.  Then check for zero or one specially.
      */
-    ztmp.len = 0;
     free_z1 = false;
     if (zisneg(z1) || zrel(z1, z3) >= 0) {
+        /* z1 belongs to the caller, so only free the reduced copy */
         zmod(z1, z3, &ztmp, 0);
-        zfree(z1);
         z1 = ztmp;
         free_z1 = true;
     }
     if (ziszero(z1)) {
-        zfree(z1);
-        if (ztmp.len) {
-            zfree(ztmp);
+        if (free_z1 == true) {
+            zfree(z1);
         }
         *res = _zero_;
         return;
     }
     if (zisone(z1)) {
-        zfree(z1);
-        if (ztmp.len) {
-            zfree(ztmp);
+        if (free_z1 == true) {
+            zfree(z1);
         }
         *res = _one_;
         return;
@@ -659,7 +656,6 @@ zpowermod(ZVALUE z1, ZVALUE z2, ZVALUE z3, ZVALUE *res)
             if (pp->v == NULL) {
                 if (curpow & 0x1) {
                     zcopy(z1, &modpow);
-                    free_z1 = false;
                 } else {
                     modpow = _one_;
                 }
@@ -729,8 +725,8 @@ zpowermod(ZVALUE z1, ZVALUE z2, ZVALUE z3, ZVALUE *res)
             zfree(*pp);
         }
         *res = ans;
-        if (ztmp.len) {
-            zfree(ztmp);
+        if (free_z1 == true) {
+            zfree(z1);
         }
         return;
     }
@@ -793,7 +789,6 @@ zpowermod(ZVALUE z1, ZVALUE z2, ZVALUE z3, ZVALUE *res)
         if (pp->v == NULL) {
             if (curpow & 0x1) {
                 zcopy(z1, &modpow);
-                free_z1 = false;
             } else {
                 modpow = _one_;
             }
@@ -859,9 +854,6 @@ zpowermod(ZVALUE z1, ZVALUE z2, ZVALUE z3, ZVALUE *res)
         zfree(*pp);
     }
     *res = ans;
-    if (ztmp.len) {
-        zfree(ztmp);
-    }
     if (free_z1 == true) {
         zfree(z1);
     }
