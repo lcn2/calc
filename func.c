@@ -2589,7 +2589,8 @@ f_logn(int count, VALUE **vals)
             ctmp.imag = qlink(&_qzero_);
             ctmp.links = 1;
             p_cval = c_div(&ctmp, ln_n_c);
-            comfree(&ctmp);
+            qfree(ctmp.real);
+            qfree(ctmp.imag);
             comfree(ln_n_c);
             if (p_cval == NULL) {
                 return error_value(E_LOGN_3);
@@ -6709,7 +6710,7 @@ f_isalpha(VALUE *vp)
     return result;
 }
 
-#  if 0 /* XXX - add isascii builtin funcion - XXX */
+#  if 0 /* XXX - add isascii builtin function - XXX */
 
 static VALUE
 f_isascii(VALUE *vp)
@@ -8356,6 +8357,12 @@ f_errsym(VALUE *vp)
         }
         result.v_type = V_NUM;
         result.v_num = itoq((long)errnum);
+
+        /*
+         * case: arg is neither a number nor a string
+         */
+    } else {
+        return error_value(E_ERRSYM_1);
     }
 
     /*
