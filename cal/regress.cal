@@ -3155,7 +3155,6 @@ define test_2600()
         vrfy(sqrt(2i,1,112) == -1-1i,
             strcat(str(tnum++),
                    ': sqrt(2i,1,112) == -1-1i'));
-                   ': round(round(logn(2, -3),10) == 0.0687488234-0.1965941949i'));
         epsilon(i),;
         print tnum++: ': epsilon(i),;';
 
