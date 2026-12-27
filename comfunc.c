@@ -2450,7 +2450,7 @@ c_ahavercos(COMPLEX *c, NUMBER *epsilon)
      * calculate complex inverse trig function value
      */
     x2 = c_mulq(c, &_qtwo_);
-    ctmp = c_sub(&_cone_, x2);
+    ctmp = c_sub(x2, &_cone_);
     comfree(x2);
     r = c_acos(ctmp, epsilon);
     comfree(ctmp);
@@ -2547,7 +2547,7 @@ c_ahacovercos(COMPLEX *c, NUMBER *epsilon)
      * calculate complex inverse trig function value
      */
     x2 = c_mulq(c, &_qtwo_);
-    ctmp = c_sub(&_cone_, x2);
+    ctmp = c_sub(x2, &_cone_);
     comfree(x2);
     r = c_asin(ctmp, epsilon);
     comfree(ctmp);
