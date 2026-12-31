@@ -676,11 +676,6 @@ libcalc_call_me_last(void)
     }
 
     /*
-     * free the configuration
-     */
-    config_free(conf);
-
-    /*
      * free Blum generator state
      */
     random_libcalc_cleanup();
@@ -712,6 +707,11 @@ libcalc_call_me_last(void)
      * free all globals
      */
     freeglobals();
+
+    /*
+     * free the configuration, which the steps above may still read
+     */
+    config_free(conf);
 
     /*
      * free non-NULL strdup values set by initenv()
