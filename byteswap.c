@@ -583,22 +583,19 @@ swap_HALF_in_ZVALUE(ZVALUE *dest, ZVALUE *src, bool all)
             not_reached();
         }
 
-        /*
-         * copy storage because we are dealing with HALFs
-         */
-        dest->v = (HALF *)zcopyval(*src, *dest);
-
     } else {
 
         /*
-         * copy storage because we are dealing with HALFs
+         * free the old storage
          */
-        if (dest->v != NULL) {
-            zfree(*dest);
-            dest->v = alloc(src->len);
-        }
-        zcopyval(*src, *dest);
+        zfree(*dest);
     }
+
+    /*
+     * copy storage because we are dealing with HALFs
+     */
+    dest->v = alloc(src->len);
+    zcopyval(*src, *dest);
 
     /*
      * swap or copy the rest of the ZVALUE elements
