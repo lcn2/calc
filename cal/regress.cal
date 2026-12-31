@@ -3155,6 +3155,30 @@ define test_2600()
         vrfy(sqrt(2i,1,112) == -1-1i,
             strcat(str(tnum++),
                    ': sqrt(2i,1,112) == -1-1i'));
+        vrfy(1 != 1/(2^32+1),
+            strcat(str(tnum++),
+                   ': 1 != 1/(2^32+1)'));
+        vrfy(1/(2^32+1) != 1,
+            strcat(str(tnum++),
+                   ': 1/(2^32+1) != 1'));
+        vrfy(-3 != -3/(2^64+1),
+            strcat(str(tnum++),
+                   ': -3 != -3/(2^64+1)'));
+        vrfy(1/(1/(2^32+1)) == 2^32+1,
+            strcat(str(tnum++),
+                   ': 1/(1/(2^32+1)) == 2^32+1'));
+        vrfy(7/(7/(2^64+1)) == 2^64+1,
+            strcat(str(tnum++),
+                   ': 7/(7/(2^64+1)) == 2^64+1'));
+        vrfy(1i/(1i/(2^32+1)) == 2^32+1,
+            strcat(str(tnum++),
+                   ': 1i/(1i/(2^32+1)) == 2^32+1'));
+        vrfy(hmean(2^32+1) == 2^32+1,
+            strcat(str(tnum++),
+                   ': hmean(2^32+1) == 2^32+1'));
+        vrfy(isnull(search(list(1),1/(2^32+1))) == 1,
+            strcat(str(tnum++),
+                   ': isnull(search(list(1),1/(2^32+1))) == 1'));
         epsilon(i),;
         print tnum++: ': epsilon(i),;';
 
