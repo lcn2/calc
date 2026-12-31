@@ -39,6 +39,11 @@ The following are the changes from calc version 2.17.0.2 to date:
 
     The fixes to functions is thanks to the work of GitHub user @Claniel.
 
+    Fixed `qcmp()`, which ignored all but the lowest 32 bits of the denominator
+    of the 2nd value when the 1st value was an integer.  For example,
+    `1 == 1/(2^32+1)` was true, and `1/(1/(2^32+1))` returned 1 instead
+    of 4294967297.
+
 
 The following are the changes from calc version 2.17.0.1 to 2.17.0.2:
 

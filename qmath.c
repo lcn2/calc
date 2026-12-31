@@ -1458,9 +1458,6 @@ qcmp(NUMBER *q1, NUMBER *q2)
     if (zcmp(q1->num, q2->num)) {
         return true;
     }
-    if (qisint(q1)) {
-        return false;
-    }
     if (zcmp(q1->den, q2->den)) {
         return true;
     }
